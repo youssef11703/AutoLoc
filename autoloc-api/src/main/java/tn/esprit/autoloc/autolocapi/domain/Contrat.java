@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -42,8 +43,8 @@ public class Contrat {
     @JsonManagedReference("contrat-paiements")
     private List<Paiement> paiements = new ArrayList<>();
 
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_reservation")
+    @JsonBackReference
     private Reservation reservation;
 }

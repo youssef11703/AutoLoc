@@ -41,4 +41,9 @@ public class ContratController {
     public void deleteById(@PathVariable Long id) {
         contratService.deleteById(id);
     }
+
+    @GetMapping("/vehicle/{vehicleId}")
+    public List<Contrat> findByVehicleId(@PathVariable Long vehicleId) {
+        return contratService.findByVehicleId(vehicleId);
+    }
 }

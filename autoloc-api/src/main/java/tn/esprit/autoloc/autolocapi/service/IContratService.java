@@ -12,6 +12,8 @@ public interface IContratService {
 
     List<Contrat> findAll();
 
+    List<Contrat> findByVehicleId(Long vehicleId);
+
     Contrat update(Long id, Contrat contrat);
 
     void deleteById(Long id);

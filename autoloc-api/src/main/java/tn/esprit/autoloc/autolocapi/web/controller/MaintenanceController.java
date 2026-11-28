@@ -1,10 +1,13 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
 import tn.esprit.autoloc.autolocapi.service.IMaintenanceService;
+import tn.esprit.autoloc.autolocapi.web.dto.MaintenanceVehicleRequestDTO;
+import tn.esprit.autoloc.autolocapi.web.dto.MaintenanceVehicleResponseDTO;
 
 import java.util.List;
 
@@ -31,6 +34,12 @@ public class MaintenanceController {
         return maintenanceService.create(maintenance);
     }
 
+    @PutMapping("/affecter-vehicule")
+    public MaintenanceVehicleResponseDTO assignMaintenanceToVehicle(
+            @Valid @RequestBody MaintenanceVehicleRequestDTO dto) {
+        return maintenanceService.assignMaintenanceToVehicle(dto);
+    }
+
     @PutMapping("/{id}")
     public Maintenance update(@PathVariable Long id, @RequestBody Maintenance maintenance) {
         return maintenanceService.update(id, maintenance);
@@ -40,5 +49,10 @@ public class MaintenanceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         maintenanceService.deleteById(id);
+    }
+
+    @GetMapping("/vehicle/{vehicleId}")
+    public List<Maintenance> findByVehicleId(@PathVariable Long vehicleId) {
+        return maintenanceService.findByVehicleId(vehicleId);
     }
 }

@@ -39,6 +39,11 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
+    public List<Contrat> findByVehicleId(Long vehicleId) {
+        return contratRepository.findByVehicleId(vehicleId);
+    }
+
+    @Override
     public Contrat update(Long id, Contrat contrat) {
         Contrat existant = findById(id);
         // Recopie des attributs modifiables (sans toucher à l'id ni aux paiements)
