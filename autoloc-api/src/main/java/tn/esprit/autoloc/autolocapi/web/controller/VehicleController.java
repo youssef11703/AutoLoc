@@ -55,4 +55,14 @@ public class VehicleController {
     public List<Vehicle> findByMaintenanceId(@PathVariable Long maintenanceId) {
         return vehicleService.findByMaintenanceId(maintenanceId);
     }
+
+    @GetMapping("/maintenance/{maintenanceId}/jpql")
+    public List<Vehicle> findByMaintenanceIdJPQL(@PathVariable Long maintenanceId) {
+        return vehicleService.findByMaintenanceIdJPQL(maintenanceId);
+    }
+
+    @GetMapping("/maintenance/{maintenanceId}/sql")
+    public List<Vehicle> findByMaintenanceIdSQL(@PathVariable Long maintenanceId) {
+        return vehicleService.findByMaintenanceIdSQL(maintenanceId);
+    }
 }

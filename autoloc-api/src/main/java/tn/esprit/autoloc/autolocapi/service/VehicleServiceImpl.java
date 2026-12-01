@@ -99,6 +99,16 @@ public class VehicleServiceImpl implements IVehicleService {
     }
 
     @Override
+    public List<Vehicle> findByMaintenanceIdJPQL(Long maintenanceId) {
+        return vehicleRepository.findByMaintenanceIdJPQL(maintenanceId);
+    }
+
+    @Override
+    public List<Vehicle> findByMaintenanceIdSQL(Long maintenanceId) {
+        return vehicleRepository.findByMaintenanceIdSQL(maintenanceId);
+    }
+
+    @Override
     public List<Vehicle> findByMaintenanceId(Long maintenanceId) {
         return vehicleRepository.findByMaintenanceId(maintenanceId);
     }

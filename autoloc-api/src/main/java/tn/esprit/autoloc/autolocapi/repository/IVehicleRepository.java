@@ -14,4 +14,14 @@ public interface IVehicleRepository extends JpaRepository<Vehicle, Long> {
 
     @Query("select m.vehicle from Maintenance m where m.idMaintenance = :maintenanceId")
     List<Vehicle> findByMaintenanceId(@Param("maintenanceId") Long maintenanceId);
+
+    // JPQL : utilise les entités Java et leurs relations JPA.
+    @Query("select m.vehicle from Maintenance m where m.idMaintenance = :maintenanceId")
+    List<Vehicle> findByMaintenanceIdJPQL(@Param("maintenanceId") Long maintenanceId);
+
+    // SQL natif : utilise directement les noms des tables et colonnes de MySQL.
+    @Query(value = "SELECT v.* FROM vehicle v "
+            + "INNER JOIN maintenance m ON m.id_vehicule = v.id_vehicle "
+            + "WHERE m.id_maintenance = :maintenanceId", nativeQuery = true)
+    List<Vehicle> findByMaintenanceIdSQL(@Param("maintenanceId") Long maintenanceId);
 }

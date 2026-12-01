@@ -12,6 +12,8 @@ public interface IVehicleService {
     List<Vehicle> findAll();
     List<Vehicle> findByContratId(Long contratId);
     List<Vehicle> findByMaintenanceId(Long maintenanceId);
+    List<Vehicle> findByMaintenanceIdJPQL(Long maintenanceId);
+    List<Vehicle> findByMaintenanceIdSQL(Long maintenanceId);
     Vehicle update(Long id, Vehicle vehicle);
     Vehicle assignToAgence(Long vehicleId, Long agenceId);
     VehicleEquipementResponseDTO assignEquipementToVehicle(VehicleEquipementRequestDTO dto);
